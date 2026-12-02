@@ -1,8 +1,8 @@
 public class Jugador {
     private String name;
-    private char simbolo;
+    private String simbolo;
 
-    public Jugador(String name, char simbolo) {
+    public Jugador(String name, String simbolo) {
         this.name = name;
         this.simbolo = simbolo;
     }
@@ -11,7 +11,7 @@ public class Jugador {
         return name;
     }
 
-    public char getSimbolo() {
+    public String getSimbolo() {
         return simbolo;
     }
 

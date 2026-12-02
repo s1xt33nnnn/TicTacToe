@@ -12,25 +12,65 @@ public class Tabla {
         }
     }
 
-    public void shoot(int row, int col, Jugador player) {
-        tablero[row - 1][col - 1] = "" + player.getSimbolo();
+    public boolean shoot(int row, int col, Jugador player) {
+        boolean legal = false;
+        if (tablero[row - 1][col - 1].equals(" · ")) {
+            legal = true;
+            tablero[row - 1][col - 1] = " " + player.getSimbolo() + " ";
+        }
+        return legal;
     }
 
-    public void wins(){
+    public boolean win(Jugador player) {
+        for (int i = 0; i < tablero.length; i++) {
+            int contador = 0;
+            for (int j = 0; j < tablero[0].length; j++) {
+                if (tablero[i][j].equals(player.getSimbolo())) {
+                    contador++;
+                }
+            }
+            if (contador == 3) {
+                return true;
+            }
+        }
+        for (int i = 0; i < tablero[0].length; i++) {
+            int contador = 0;
+            for (int j = 0; j < tablero.length; j++) {
+                if (tablero[i][j].equals(player.getSimbolo())) {
+                    contador++;
+                }
+            }
+            if (contador == 3) {
+                return true;
+            }
+        }
+        int contador = 0;
+        for (int i = 0; i < tablero.length; i++) {
+            if (tablero[i][i].equals(player.getSimbolo())){
+                contador++;
+            }
+        }
+        if (contador == 3){
+            return true;
+        }
+        contador=0;
+        for (int i = 0; i < tablero.length; i++) {
 
+        }
+        return win;
     }
 
     @Override
     public String toString() {
-        String s = "  ";
-            for (int j = 1; j <= tablero[0].length; j++) {
-                s += j + " ";
-            }
-            s+= "\n";
+        String s = "   ";
+        for (int j = 1; j <= tablero[0].length; j++) {
+            s += j + "  ";
+        }
+        s += "\n";
         for (int i = 0; i < tablero.length; i++) {
             s += (i + 1) + " ";
             for (int j = 0; j < tablero[0].length; j++) {
-                s+= tablero[i][j];
+                s += tablero[i][j];
             }
             s += "\n";
         }
